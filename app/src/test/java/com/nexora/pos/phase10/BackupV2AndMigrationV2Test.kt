@@ -155,6 +155,10 @@ class BackupV2AndMigrationV2Test {
         assertEquals(1, preview.imageCount)
         assertTrue(preview.hasSettings)
 
+        // Change local settings so restore must replace them with the backup snapshot.
+        settingsStore.setLanguage("my")
+        settingsStore.updateBusinessProfile("Current Shop", "", "", "", "")
+
         // Wipe image & restore into a fresh in-memory DB
         imgFile.delete()
         assertFalse(imgFile.exists())
@@ -175,6 +179,10 @@ class BackupV2AndMigrationV2Test {
             assertEquals(1, freshDb.saleDao().observeAll().first().size)
             assertEquals(2000L, freshDb.financialAccountDao().getById("acct_cash")!!.currentBalanceMinor)
             assertEquals(18_000L, freshDb.productDao().getById(prodId)!!.stockQtyMilli)
+            val restoredSettings = settingsStore.settingsFlow.first()
+            assertEquals("en", restoredSettings.languageTag)
+            assertEquals("NEXORA Test Shop", restoredSettings.businessName)
+            assertEquals("09123456", restoredSettings.businessPhone)
         } finally {
             freshDb.close()
         }
