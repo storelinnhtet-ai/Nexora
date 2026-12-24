@@ -72,6 +72,10 @@ android {
 }
 
 tasks.withType<Test>().configureEach {
+  // Robolectric 4.17 reflects into this JDK package when bootstrapping Android API 37.
+  // JDK 21 keeps it encapsulated unless the test JVM explicitly exports it.
+  jvmArgs("--add-exports=java.base/jdk.internal.access=ALL-UNNAMED")
+
   testLogging {
     events("failed")
     exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
