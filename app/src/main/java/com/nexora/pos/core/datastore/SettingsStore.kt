@@ -155,6 +155,49 @@ class SettingsStore(private val context: Context) {
         }
         .map { p -> decodeSettings(p) }
 
+    /**
+     * Replaces all backup-managed settings in one DataStore transaction.
+     *
+     * Unlike calling individual setters, a process interruption cannot leave a mixture
+     * of old and restored preference values.
+     */
+    suspend fun restoreSettings(settings: NexoraSettings) {
+        context.nexoraCoreDataStore.edit { p ->
+            p[Keys.LANG] = sanitizeLanguage(settings.languageTag)
+            p[Keys.THEME] = settings.themeMode.name
+            p[Keys.ACCENT] = settings.accentTheme.name
+            sanitizeOpaqueArgb(settings.customPrimaryColorArgb)?.let { p[Keys.CUSTOM_PRIMARY] = it }
+                ?: p.remove(Keys.CUSTOM_PRIMARY)
+            sanitizeOpaqueArgb(settings.customSecondaryColorArgb)?.let { p[Keys.CUSTOM_SECONDARY] = it }
+                ?: p.remove(Keys.CUSTOM_SECONDARY)
+            sanitizeOpaqueArgb(settings.customAccentColorArgb)?.let { p[Keys.CUSTOM_ACCENT] = it }
+                ?: p.remove(Keys.CUSTOM_ACCENT)
+            p[Keys.CURRENCY_STYLE] = settings.currencyDisplayStyle.name
+            p[Keys.DATE_FORMAT] = settings.dateDisplayFormat.name
+            p[Keys.TIME_FORMAT] = settings.timeDisplayFormat.name
+            p[Keys.SOUND] = settings.soundEnabled
+            p[Keys.TIER] = settings.defaultPriceTier.name
+            p[Keys.COSTING] = settings.costingPolicy.name
+            p[Keys.ALLOW_NEG_STOCK] = settings.allowNegativeStock
+            p[Keys.RECEIPT_LANG] = sanitizeReceiptLanguage(settings.receiptLanguage)
+            p[Keys.TAX_ON] = settings.taxEnabled
+            p[Keys.TAX_BPS] = sanitizeTaxRateBps(settings.taxRateBps)
+            p[Keys.TAX_INCL] = settings.taxInclusive
+            p[Keys.BIZ_NAME] = settings.businessName.trim().take(ShopProfileValidator.MAX_NAME_LENGTH)
+                .ifEmpty { NexoraSettings.DEFAULT_BUSINESS_NAME }
+            p[Keys.BIZ_DESC] = settings.businessDescription.trim().take(ShopProfileValidator.MAX_DESC_LENGTH)
+            p[Keys.BIZ_PHONE] = settings.businessPhone.trim().take(ShopProfileValidator.MAX_PHONE_LENGTH)
+            p[Keys.BIZ_ADDR] = settings.businessAddress.trim().take(ShopProfileValidator.MAX_ADDRESS_LENGTH)
+            p[Keys.FOOTER] = settings.receiptFooter.trim().take(ShopProfileValidator.MAX_FOOTER_LENGTH)
+            p[Keys.PRN_NAME] = settings.printerName.trim()
+            p[Keys.PRN_MAC] = settings.printerMac.trim()
+            p[Keys.PRN_WIDTH] = sanitizePaperWidth(settings.printerPaperWidthMm)
+            p[Keys.PRN_RENDER_MODE] = settings.printerRenderMode.name
+            p[Keys.PRN_DENSITY] = sanitizeDensity(settings.printerDensity)
+            p[Keys.AUTO_PRINT] = settings.autoPrintAfterSale
+        }
+    }
+
     suspend fun setLanguage(tag: String) {
         val safe = sanitizeLanguage(tag)
         context.nexoraCoreDataStore.edit { it[Keys.LANG] = safe }
