@@ -459,11 +459,31 @@ class BackupV2Repository(
         } else null
 
         val imageChecksumsObj = manifestObj.optJSONObject("imageChecksums") ?: JSONObject()
+        val stagedPaths = stagedImages.map { it.first }
+        if (stagedPaths.size != stagedPaths.toSet().size) {
+            throw BackupValidationSignal(BackupFailureReason.CORRUPT_ARCHIVE, "Duplicate image path in backup")
+        }
         val stagedByRel = stagedImages.toMap()
+        val checksumPaths = LinkedHashSet<String>()
         val keys = imageChecksumsObj.keys()
         while (keys.hasNext()) {
             val rel = keys.next()
+            if (sanitizeRelativePath(rel) != rel) {
+                throw BackupValidationSignal(BackupFailureReason.UNSAFE_PATH, "Unsafe image checksum path: $rel")
+            }
+            checksumPaths.add(rel)
+        }
+        if (checksumPaths != stagedByRel.keys) {
+            throw BackupValidationSignal(
+                BackupFailureReason.CHECKSUM_FAIL,
+                "Every bundled image must have exactly one manifest checksum"
+            )
+        }
+        for (rel in checksumPaths) {
             val expected = imageChecksumsObj.optString(rel, "")
+            if (!expected.matches(Regex("^[a-fA-F0-9]{64}$"))) {
+                throw BackupValidationSignal(BackupFailureReason.CHECKSUM_FAIL, "Invalid image SHA-256: $rel")
+            }
             val file = stagedByRel[rel]
                 ?: throw BackupValidationSignal(BackupFailureReason.CORRUPT_ARCHIVE, "Missing bundled image: $rel")
             val actual = sha256Hex(file.readBytes())
