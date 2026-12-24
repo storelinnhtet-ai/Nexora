@@ -155,6 +155,10 @@ class BackupV2AndMigrationV2Test {
         assertEquals(1, preview.imageCount)
         assertTrue(preview.hasSettings)
 
+        // Change local settings so restore must replace them with the backup snapshot.
+        settingsStore.setLanguage("my")
+        settingsStore.updateBusinessProfile("Current Shop", "", "", "", "")
+
         // Wipe image & restore into a fresh in-memory DB
         imgFile.delete()
         assertFalse(imgFile.exists())
@@ -175,9 +179,48 @@ class BackupV2AndMigrationV2Test {
             assertEquals(1, freshDb.saleDao().observeAll().first().size)
             assertEquals(2000L, freshDb.financialAccountDao().getById("acct_cash")!!.currentBalanceMinor)
             assertEquals(18_000L, freshDb.productDao().getById(prodId)!!.stockQtyMilli)
+            val restoredSettings = settingsStore.settingsFlow.first()
+            assertEquals("en", restoredSettings.languageTag)
+            assertEquals("NEXORA Test Shop", restoredSettings.businessName)
+            assertEquals("09123456", restoredSettings.businessPhone)
         } finally {
             freshDb.close()
         }
+    }
+
+    @Test
+    fun `backup with a different schema identity is rejected before database mutation`() = runBlocking {
+        val catId = (inventoryRepo.saveCategory(null, "KeepOriginal") as NexoraResult.Success).value
+        val baos = ByteArrayOutputStream()
+        assertTrue(backupRepo.exportBackupV2ToStream(baos) is NexoraResult.Success)
+
+        val altered = ByteArrayOutputStream()
+        ZipInputStream(ByteArrayInputStream(baos.toByteArray())).use { zis ->
+            ZipOutputStream(altered).use { zos ->
+                var entry = zis.nextEntry
+                while (entry != null) {
+                    val bytes = zis.readBytes()
+                    zos.putNextEntry(ZipEntry(entry.name))
+                    if (entry.name == "manifest.json") {
+                        val manifest = JSONObject(String(bytes, Charsets.UTF_8))
+                        manifest.put("schemaIdentityHash", "00000000000000000000000000000000")
+                        zos.write(manifest.toString().toByteArray(Charsets.UTF_8))
+                    } else {
+                        zos.write(bytes)
+                    }
+                    zos.closeEntry()
+                    entry = zis.nextEntry
+                }
+            }
+        }
+
+        val result = backupRepo.restoreBackupFromBytes(altered.toByteArray())
+        assertTrue(result is NexoraResult.Failure)
+        assertEquals(
+            BackupFailureReason.UNSUPPORTED_VERSION,
+            ((result as NexoraResult.Failure).error as NexoraError.BackupValidationError).reason
+        )
+        assertEquals("KeepOriginal", db.categoryDao().getById(catId)!!.name)
     }
 
     @Test
@@ -232,6 +275,35 @@ class BackupV2AndMigrationV2Test {
         val slipRes = backupRepo.inspectBackupBytes(slipBaos.toByteArray())
         assertTrue(slipRes is NexoraResult.Failure)
         assertEquals("Original", db.categoryDao().getById(catId)!!.name)
+    }
+
+    @Test
+    fun `backup rejects image entries without a unique manifest checksum`() = runBlocking {
+        val catId = (inventoryRepo.saveCategory(null, "KeepOriginal") as NexoraResult.Success).value
+        val baos = ByteArrayOutputStream()
+        assertTrue(backupRepo.exportBackupV2ToStream(baos) is NexoraResult.Success)
+
+        val altered = ByteArrayOutputStream()
+        ZipInputStream(ByteArrayInputStream(baos.toByteArray())).use { zis ->
+            ZipOutputStream(altered).use { zos ->
+                var entry = zis.nextEntry
+                while (entry != null) {
+                    zos.putNextEntry(ZipEntry(entry.name))
+                    zos.write(zis.readBytes())
+                    zos.closeEntry()
+                    entry = zis.nextEntry
+                }
+                zos.putNextEntry(ZipEntry("images/products/unverified.jpg"))
+                zos.write(byteArrayOf(1, 2, 3, 4))
+                zos.closeEntry()
+            }
+        }
+
+        val inspect = backupRepo.inspectBackupBytes(altered.toByteArray())
+        assertTrue("Unchecksummed image must be rejected: $inspect", inspect is NexoraResult.Failure)
+        val restore = backupRepo.restoreBackupFromBytes(altered.toByteArray())
+        assertTrue("Unchecksummed image must not be restored: $restore", restore is NexoraResult.Failure)
+        assertEquals("KeepOriginal", db.categoryDao().getById(catId)!!.name)
     }
 
     @Test

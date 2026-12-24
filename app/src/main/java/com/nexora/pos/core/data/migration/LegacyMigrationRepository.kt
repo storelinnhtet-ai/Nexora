@@ -283,7 +283,8 @@ class LegacyMigrationRepository(
                     flagged += plan.issues.count { it.severity == MigrationIssueSeverity.FLAGGED }
                     failed += plan.issues.count { it.severity == MigrationIssueSeverity.INCOMPATIBLE }
 
-                    // Mark idempotent completion marker with source SHA-256
+                    // Mark the database import complete independently from preferences.
+                    // Preferences are migrated below with their own retryable marker.
                     val markerCv = ContentValues().apply {
                         put("metaKey", META_LEGACY_MIGRATED_SHA)
                         put("metaValue", shaBefore)
@@ -298,8 +299,27 @@ class LegacyMigrationRepository(
                 }
 
                 var prefsMigrated = false
-                if (includePreferences && !alreadyCompleted && legacyPrefsFile.isFile) {
-                    prefsMigrated = migrateLegacyPreferencesSafely()
+                if (includePreferences && legacyPrefsFile.isFile) {
+                    val prefsAlreadyMigrated = queryMeta(
+                        destDb.openHelper.readableDatabase,
+                        META_LEGACY_PREFS_MIGRATED_SHA
+                    ) == shaBefore
+                    if (!prefsAlreadyMigrated) {
+                        prefsMigrated = migrateLegacyPreferencesSafely()
+                        if (prefsMigrated) {
+                            destDb.withTransaction {
+                                val prefsMarker = ContentValues().apply {
+                                    put("metaKey", META_LEGACY_PREFS_MIGRATED_SHA)
+                                    put("metaValue", shaBefore)
+                                }
+                                destDb.openHelper.writableDatabase.insert(
+                                    "schema_meta",
+                                    SQLiteDatabase.CONFLICT_REPLACE,
+                                    prefsMarker
+                                )
+                            }
+                        }
+                    }
                 }
 
                 val shaAfter = sha256File(dbFile)
@@ -1336,6 +1356,7 @@ class LegacyMigrationRepository(
         const val LEGACY_DB_NAME = "nexora_pos.db"
         const val LEGACY_PREFS_NAME = "nexora_preferences"
         const val META_LEGACY_MIGRATED_SHA = "legacy_migration_v1_sha256"
+        const val META_LEGACY_PREFS_MIGRATED_SHA = "legacy_preferences_migrated_v1_sha256"
         const val META_LEGACY_MIGRATED_AT = "legacy_migration_v1_at_epoch_ms"
     }
 }

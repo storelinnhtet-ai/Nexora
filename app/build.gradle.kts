@@ -1,4 +1,5 @@
 import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
+import org.gradle.api.tasks.testing.Test
 
 plugins {
   alias(libs.plugins.android.application)
@@ -67,6 +68,19 @@ android {
   dependenciesInfo {
     includeInApk = false
     includeInBundle = true
+  }
+}
+
+tasks.withType<Test>().configureEach {
+  // Robolectric 4.17 reflects into this JDK package when bootstrapping Android API 37.
+  // JDK 21 keeps it encapsulated unless the test JVM explicitly exports it.
+  jvmArgs("--add-exports=java.base/jdk.internal.access=ALL-UNNAMED")
+
+  testLogging {
+    events("failed")
+    exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    showCauses = true
+    showStackTraces = true
   }
 }
 

@@ -428,6 +428,13 @@ class BackupV2Repository(
         if (dbSchemaVersion != NexoraDatabase.SCHEMA_VERSION) {
             throw BackupValidationSignal(BackupFailureReason.UNSUPPORTED_VERSION, "Unsupported dbSchemaVersion: $dbSchemaVersion")
         }
+        val schemaIdentityHash = manifestObj.optString("schemaIdentityHash", "")
+        if (!schemaIdentityHash.equals(BackupV2Manifest.EXPECTED_SCHEMA_IDENTITY_HASH, ignoreCase = true)) {
+            throw BackupValidationSignal(
+                BackupFailureReason.UNSUPPORTED_VERSION,
+                "Backup schema identity does not match this app build"
+            )
+        }
         val currency = manifestObj.optString("currencyCode", "")
         val scale = manifestObj.optInt("minorUnitScale", -1)
         if (currency != DEFAULT_CURRENCY_CODE || scale != DEFAULT_MINOR_SCALE) {
@@ -452,11 +459,31 @@ class BackupV2Repository(
         } else null
 
         val imageChecksumsObj = manifestObj.optJSONObject("imageChecksums") ?: JSONObject()
+        val stagedPaths = stagedImages.map { it.first }
+        if (stagedPaths.size != stagedPaths.toSet().size) {
+            throw BackupValidationSignal(BackupFailureReason.CORRUPT_ARCHIVE, "Duplicate image path in backup")
+        }
         val stagedByRel = stagedImages.toMap()
+        val checksumPaths = LinkedHashSet<String>()
         val keys = imageChecksumsObj.keys()
         while (keys.hasNext()) {
             val rel = keys.next()
+            if (sanitizeRelativePath(rel) != rel) {
+                throw BackupValidationSignal(BackupFailureReason.UNSAFE_PATH, "Unsafe image checksum path: $rel")
+            }
+            checksumPaths.add(rel)
+        }
+        if (checksumPaths != stagedByRel.keys) {
+            throw BackupValidationSignal(
+                BackupFailureReason.CHECKSUM_FAIL,
+                "Every bundled image must have exactly one manifest checksum"
+            )
+        }
+        for (rel in checksumPaths) {
             val expected = imageChecksumsObj.optString(rel, "")
+            if (!expected.matches(Regex("^[a-fA-F0-9]{64}$"))) {
+                throw BackupValidationSignal(BackupFailureReason.CHECKSUM_FAIL, "Invalid image SHA-256: $rel")
+            }
             val file = stagedByRel[rel]
                 ?: throw BackupValidationSignal(BackupFailureReason.CORRUPT_ARCHIVE, "Missing bundled image: $rel")
             val actual = sha256Hex(file.readBytes())
@@ -791,56 +818,45 @@ class BackupV2Repository(
             .put("autoPrintAfterSale", s.autoPrintAfterSale)
 
     private suspend fun applySettingsJson(obj: JSONObject) {
-        if (obj.has("languageTag")) settingsStore.setLanguage(obj.optString("languageTag", "my"))
-        val theme = runCatching { ThemeMode.valueOf(obj.optString("themeMode", ThemeMode.SYSTEM.name)) }
-            .getOrDefault(ThemeMode.SYSTEM)
-        val accent = runCatching { AccentTheme.valueOf(obj.optString("accentTheme", AccentTheme.GOLD.name)) }
-            .getOrDefault(AccentTheme.GOLD)
-        settingsStore.setTheme(theme, accent)
-        settingsStore.setCustomColors(
-            primaryArgb = if (obj.isNull("customPrimaryColorArgb")) null else obj.optLong("customPrimaryColorArgb"),
-            secondaryArgb = if (obj.isNull("customSecondaryColorArgb")) null else obj.optLong("customSecondaryColorArgb"),
-            accentArgb = if (obj.isNull("customAccentColorArgb")) null else obj.optLong("customAccentColorArgb")
+        val restored = NexoraSettings(
+            languageTag = obj.optString("languageTag", "my"),
+            themeMode = runCatching { ThemeMode.valueOf(obj.optString("themeMode", ThemeMode.SYSTEM.name)) }
+                .getOrDefault(ThemeMode.SYSTEM),
+            accentTheme = runCatching { AccentTheme.valueOf(obj.optString("accentTheme", AccentTheme.GOLD.name)) }
+                .getOrDefault(AccentTheme.GOLD),
+            customPrimaryColorArgb = if (obj.isNull("customPrimaryColorArgb")) null else obj.optLong("customPrimaryColorArgb"),
+            customSecondaryColorArgb = if (obj.isNull("customSecondaryColorArgb")) null else obj.optLong("customSecondaryColorArgb"),
+            customAccentColorArgb = if (obj.isNull("customAccentColorArgb")) null else obj.optLong("customAccentColorArgb"),
+            currencyDisplayStyle = runCatching { CurrencyDisplayStyle.valueOf(obj.optString("currencyDisplayStyle")) }
+                .getOrDefault(CurrencyDisplayStyle.SYMBOL_KS),
+            dateDisplayFormat = runCatching { DateDisplayFormat.valueOf(obj.optString("dateDisplayFormat")) }
+                .getOrDefault(DateDisplayFormat.YMD_ISO),
+            timeDisplayFormat = runCatching { TimeDisplayFormat.valueOf(obj.optString("timeDisplayFormat")) }
+                .getOrDefault(TimeDisplayFormat.HOUR_24),
+            soundEnabled = obj.optBoolean("soundEnabled", true),
+            defaultPriceTier = runCatching { PriceTier.valueOf(obj.optString("defaultPriceTier")) }
+                .getOrDefault(PriceTier.RETAIL),
+            costingPolicy = runCatching { CostingPolicy.valueOf(obj.optString("costingPolicy")) }
+                .getOrDefault(CostingPolicy.WAC),
+            allowNegativeStock = obj.optBoolean("allowNegativeStock", false),
+            receiptLanguage = obj.optString("receiptLanguage", "app"),
+            taxEnabled = obj.optBoolean("taxEnabled", false),
+            taxRateBps = obj.optLong("taxRateBps", 0L),
+            taxInclusive = obj.optBoolean("taxInclusive", false),
+            businessName = obj.optString("businessName", NexoraSettings.DEFAULT_BUSINESS_NAME),
+            businessDescription = obj.optString("businessDescription", ""),
+            businessPhone = obj.optString("businessPhone", ""),
+            businessAddress = obj.optString("businessAddress", ""),
+            receiptFooter = obj.optString("receiptFooter", NexoraSettings.DEFAULT_RECEIPT_FOOTER),
+            printerName = obj.optString("printerName", ""),
+            printerMac = obj.optString("printerMac", ""),
+            printerPaperWidthMm = obj.optInt("printerPaperWidthMm", 58),
+            printerRenderMode = runCatching { PrinterRenderMode.valueOf(obj.optString("printerRenderMode")) }
+                .getOrDefault(PrinterRenderMode.RASTER_BITMAP),
+            printerDensity = obj.optInt("printerDensity", 3),
+            autoPrintAfterSale = obj.optBoolean("autoPrintAfterSale", false)
         )
-        runCatching { CurrencyDisplayStyle.valueOf(obj.optString("currencyDisplayStyle")) }
-            .getOrNull()?.let { settingsStore.setCurrencyDisplayStyle(it) }
-        val df = runCatching { DateDisplayFormat.valueOf(obj.optString("dateDisplayFormat")) }
-            .getOrDefault(DateDisplayFormat.YMD_ISO)
-        val tf = runCatching { TimeDisplayFormat.valueOf(obj.optString("timeDisplayFormat")) }
-            .getOrDefault(TimeDisplayFormat.HOUR_24)
-        settingsStore.setDateTimeFormats(df, tf)
-        settingsStore.setSoundEnabled(obj.optBoolean("soundEnabled", true))
-        runCatching { PriceTier.valueOf(obj.optString("defaultPriceTier")) }
-            .getOrNull()?.let { settingsStore.setDefaultPriceTier(it) }
-        runCatching { CostingPolicy.valueOf(obj.optString("costingPolicy")) }
-            .getOrNull()?.let { settingsStore.setCostingPolicy(it) }
-        settingsStore.setAllowNegativeStock(obj.optBoolean("allowNegativeStock", false))
-        settingsStore.setReceiptLanguage(obj.optString("receiptLanguage", "app"))
-        settingsStore.setTaxPolicy(
-            enabled = obj.optBoolean("taxEnabled", false),
-            rateBps = obj.optLong("taxRateBps", 0L),
-            inclusive = obj.optBoolean("taxInclusive", false)
-        )
-        val bName = obj.optString("businessName", NexoraSettings.DEFAULT_BUSINESS_NAME)
-        if (bName.isNotBlank()) {
-            settingsStore.updateBusinessProfile(
-                name = bName,
-                description = obj.optString("businessDescription", ""),
-                phone = obj.optString("businessPhone", ""),
-                address = obj.optString("businessAddress", ""),
-                footer = obj.optString("receiptFooter", NexoraSettings.DEFAULT_RECEIPT_FOOTER)
-            )
-        }
-        val renderMode = runCatching { PrinterRenderMode.valueOf(obj.optString("printerRenderMode")) }
-            .getOrDefault(PrinterRenderMode.RASTER_BITMAP)
-        settingsStore.setPrinter(
-            name = obj.optString("printerName", ""),
-            mac = obj.optString("printerMac", ""),
-            paperWidthMm = obj.optInt("printerPaperWidthMm", 58),
-            autoPrint = obj.optBoolean("autoPrintAfterSale", false),
-            renderMode = renderMode,
-            density = obj.optInt("printerDensity", 3)
-        )
+        settingsStore.restoreSettings(restored)
     }
 
     private fun writeZipEntry(zos: ZipOutputStream, name: String, bytes: ByteArray) {
