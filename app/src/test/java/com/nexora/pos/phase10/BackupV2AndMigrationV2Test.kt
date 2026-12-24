@@ -270,6 +270,35 @@ class BackupV2AndMigrationV2Test {
     }
 
     @Test
+    fun `backup rejects image entries without a unique manifest checksum`() = runBlocking {
+        val catId = (inventoryRepo.saveCategory(null, "KeepOriginal") as NexoraResult.Success).value
+        val baos = ByteArrayOutputStream()
+        assertTrue(backupRepo.exportBackupV2ToStream(baos) is NexoraResult.Success)
+
+        val altered = ByteArrayOutputStream()
+        ZipInputStream(ByteArrayInputStream(baos.toByteArray())).use { zis ->
+            ZipOutputStream(altered).use { zos ->
+                var entry = zis.nextEntry
+                while (entry != null) {
+                    zos.putNextEntry(ZipEntry(entry.name))
+                    zos.write(zis.readBytes())
+                    zos.closeEntry()
+                    entry = zis.nextEntry
+                }
+                zos.putNextEntry(ZipEntry("images/products/unverified.jpg"))
+                zos.write(byteArrayOf(1, 2, 3, 4))
+                zos.closeEntry()
+            }
+        }
+
+        val inspect = backupRepo.inspectBackupBytes(altered.toByteArray())
+        assertTrue("Unchecksummed image must be rejected: $inspect", inspect is NexoraResult.Failure)
+        val restore = backupRepo.restoreBackupFromBytes(altered.toByteArray())
+        assertTrue("Unchecksummed image must not be restored: $restore", restore is NexoraResult.Failure)
+        assertEquals("KeepOriginal", db.categoryDao().getById(catId)!!.name)
+    }
+
+    @Test
     fun `restore rollback leaves existing database completely intact on mid-transaction failure`() = runBlocking {
         val origCat = (inventoryRepo.saveCategory(null, "KeepMe") as NexoraResult.Success).value
         val baos = ByteArrayOutputStream()
