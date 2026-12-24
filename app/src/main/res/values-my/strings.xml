@@ -1,0 +1,254 @@
+<resources>
+    <string name="app_name">NEXORA</string>
+    <string name="business_default_name">လင်းထက်စတိုး</string>
+    <string name="business_default_desc">အိမ်သုံးပလတ်စတစ်နှင့် မီးဖိုချောင်သုံးပစ္စည်းအမျိုးမျိုး လက်လီလက်ကား ရောင်းဝယ်ရေး။</string>
+
+    <!-- Navigation Groups (5 strict groups) -->
+    <string name="nav_sales">အရောင်း</string>
+    <string name="nav_products">ကုန်ပစ္စည်း</string>
+    <string name="nav_finance">ငွေစာရင်း</string>
+    <string name="nav_tools">ကိရိယာ</string>
+    <string name="nav_settings">ဆက်တင်</string>
+
+    <!-- Sub-tabs -->
+    <string name="tab_pos">အရောင်းကောင်တာ</string>
+    <string name="tab_customers">ဖောက်သည်</string>
+    <string name="tab_history">အရောင်းမှတ်တမ်း</string>
+    <string name="tab_catalog">ပစ္စည်းစာရင်း</string>
+    <string name="tab_categories">အမျိုးအစား</string>
+    <string name="tab_suppliers">ကုန်သွင်းသူ</string>
+    <string name="tab_stock">လက်ကျန်/စစ်ဆေး</string>
+    <string name="tab_reports">အစီရင်ခံစာ</string>
+    <string name="tab_accounts">ငွေစာရင်းအကောင့်</string>
+    <string name="tab_expenses">အသုံးစရိတ်</string>
+    <string name="tab_closing">X / Z ပိတ်ခြင်း</string>
+
+    <!-- Common Actions -->
+    <string name="action_save">သိမ်းမည်</string>
+    <string name="action_cancel">ပယ်ဖျက်</string>
+    <string name="action_delete">ဖျက်မည်</string>
+    <string name="action_archive">သိမ်းထားမည်</string>
+    <string name="action_restore">ပြန်ယူမည်</string>
+    <string name="action_edit">ပြင်ဆင်</string>
+    <string name="action_add">ထည့်မည်</string>
+    <string name="action_close">ပိတ်မည်</string>
+    <string name="action_confirm">အတည်ပြု</string>
+    <string name="action_clear">ရှင်းမည်</string>
+    <string name="action_search">ရှာဖွေ</string>
+    <string name="action_apply">အသုံးပြု</string>
+    <string name="action_done">ပြီးပါပြီ</string>
+    <string name="action_pick_photo">ဓာတ်ပုံရွေးမည်</string>
+    <string name="action_print">ပရင့်ထုတ်</string>
+    <string name="action_share">မျှဝေမည်</string>
+    <string name="action_save_gallery">ပုံသိမ်းမည်</string>
+    <string name="action_refund">ပြန်အမ်းငွေ</string>
+    <string name="action_pay">ပေးချေမည်</string>
+    <string name="action_transfer">ငွေလွှဲမည်</string>
+    <string name="action_reconcile">စာရင်းညှိ</string>
+    <string name="action_stock_in">အဝင်ထည့်</string>
+    <string name="action_stock_out">အထွက်နုတ်</string>
+    <string name="action_audit">စာရင်းစစ်</string>
+    <string name="action_export">ထုတ်ယူမည်</string>
+    <string name="action_import">သွင်းယူမည်</string>
+    <string name="action_run_check">စစ်ဆေးမည်</string>
+    <string name="action_test_print">စမ်းသပ်ပရင့်</string>
+    <string name="action_get_started">NEXORA စတင်အသုံးပြုမည်</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">NEXORA မှ ကြိုဆိုပါသည်</string>
+    <string name="onboarding_subtitle">သင့်လက်လီလက်ကားဆိုင်အတွက် အင်တာနက်မလိုသော POS နှင့် စာရင်းကိုင်စနစ်။</string>
+    <string name="onboarding_opening_balances">စတင်လက်ကျန်ငွေများ (MMK - ရွေးချယ်ရန်)</string>
+
+    <!-- POS & Checkout -->
+    <string name="pos_search_hint">အမည်၊ ကုဒ် သို့မဟုတ် ဘားကုဒ်ရှာပါ…</string>
+    <string name="pos_retail">လက်လီ</string>
+    <string name="pos_wholesale">လက်ကား</string>
+    <string name="pos_cart">ဈေးခြင်း</string>
+    <string name="pos_empty_cart">ဈေးခြင်းဗလာဖြစ်နေသည်။ ပစ္စည်းကိုနှိပ်၍ထည့်ပါ။</string>
+    <string name="pos_walk_in">လမ်းကြုံဝယ်သူ</string>
+    <string name="pos_select_customer">ဖောက်သည်ရွေးရန်</string>
+    <string name="pos_subtotal">စုစုပေါင်းတန်ဖိုး</string>
+    <string name="pos_discount">လျှော့ဈေး</string>
+    <string name="pos_order_discount">ဘောက်ချာလျှော့ဈေး (MMK)</string>
+    <string name="pos_tax">အခွန်</string>
+    <string name="pos_total">ကျသင့်ငွေ</string>
+    <string name="pos_paid">ပေးချေငွေ</string>
+    <string name="pos_credit_due">အကြွေးကျန်ငွေ</string>
+    <string name="pos_checkout">ငွေရှင်းမည်</string>
+    <string name="pos_split_payment">ငွေပေးချေမှုခွဲဝေခြင်း</string>
+    <string name="pos_complete_sale">အရောင်းအတည်ပြုမည်</string>
+    <string name="pos_sale_completed">အရောင်းပြီးစီးပါပြီ</string>
+    <string name="pos_no_products">ပစ္စည်းမရှိသေးပါ။ ကုန်ပစ္စည်းစာရင်းတွင် အသစ်ထည့်ပါ။</string>
+    <string name="pos_all_categories">အားလုံး</string>
+    <string name="pos_unit">ယူနစ်</string>
+    <string name="pos_qty">အရေအတွက်</string>
+    <string name="pos_low_stock_badge">လက်ကျန်နည်း</string>
+    <string name="pos_out_of_stock">လက်ကျန်ကုန်</string>
+    <string name="pos_receipt_title">ဘောက်ချာအသေးစိတ်</string>
+    <string name="pos_receipt_no">ဘောက်ချာနံပါတ်</string>
+    <string name="pos_saved_to_gallery">ဘောက်ချာပုံကို Pictures/NEXORA တွင်သိမ်းပြီးပါပြီ</string>
+    <string name="pos_note">မှတ်ချက်</string>
+    <string name="pos_status_completed">ပြီးစီး</string>
+    <string name="pos_status_partial_refund">တစ်စိတ်တစ်ပိုင်းပြန်အမ်း</string>
+    <string name="pos_status_refunded">ပြန်အမ်းပြီး</string>
+    <string name="pos_refund_restock">ပြန်ပေးပစ္စည်းကို လက်ကျန်ထဲပြန်ထည့်မည်</string>
+    <string name="pos_refund_reason">ပြန်အမ်းသည့်အကြောင်းရင်း</string>
+    <string name="pos_refund_account">ငွေပြန်ထုတ်မည့်အကောင့်</string>
+    <string name="pos_no_sales">အရောင်းမှတ်တမ်းမရှိသေးပါ။</string>
+
+    <!-- Customers -->
+    <string name="customer_add">ဖောက်သည်အသစ်</string>
+    <string name="customer_edit">ဖောက်သည်ပြင်ဆင်</string>
+    <string name="customer_name">ဖောက်သည်အမည်</string>
+    <string name="customer_phone">ဖုန်းနံပါတ်</string>
+    <string name="customer_address">လိပ်စာ</string>
+    <string name="customer_credit_limit">အကြွေးကန့်သတ်ချက် (0 = အကန့်အသတ်မရှိ)</string>
+    <string name="customer_receivable">ရရန်ရှိအကြွေး</string>
+    <string name="customer_collect_payment">အကြွေးငွေလက်ခံမည်</string>
+    <string name="customer_empty">ဖောက်သည်စာရင်းမရှိသေးပါ။</string>
+
+    <!-- Products & Inventory -->
+    <string name="product_add">ပစ္စည်းအသစ်ထည့်</string>
+    <string name="product_edit">ပစ္စည်းပြင်ဆင်</string>
+    <string name="product_name">ပစ္စည်းအမည်</string>
+    <string name="product_code">ပစ္စည်းကုဒ် (SKU)</string>
+    <string name="product_barcode">ဘားကုဒ် (ရွေးချယ်ရန်)</string>
+    <string name="product_category">အမျိုးအစား</string>
+    <string name="product_supplier">ကုန်သွင်းသူ (ရွေးချယ်ရန်)</string>
+    <string name="product_base_unit">အခြေခံယူနစ် (ဥပမာ - ခု)</string>
+    <string name="product_buy_price">ဝယ်ဈေး (MMK)</string>
+    <string name="product_retail_price">လက်လီဈေး (MMK)</string>
+    <string name="product_wholesale_price">လက်ကားဈေး (MMK)</string>
+    <string name="product_opening_stock">စတင်လက်ကျန်</string>
+    <string name="product_current_stock">လက်ကျန်</string>
+    <string name="product_low_threshold">လက်ကျန်နည်းသတိပေးအဆင့်</string>
+    <string name="product_show_archived">သိမ်းထားသည်များပြရန်</string>
+    <string name="product_empty">ကုန်ပစ္စည်းမရှိသေးပါ။ + နှိပ်၍ အသစ်ထည့်ပါ။</string>
+    <string name="product_archived_badge">သိမ်းထား</string>
+    <string name="product_deleted_badge">ဖျက်ထား</string>
+    <string name="product_no_category_hint">ပစ္စည်းမထည့်မီ အမျိုးအစားတစ်ခုအရင်ဖန်တီးပါ။</string>
+    <string name="category_add">အမျိုးအစားအသစ်</string>
+    <string name="category_name">အမျိုးအစားအမည်</string>
+    <string name="category_desc">ဖော်ပြချက်</string>
+    <string name="category_empty">အမျိုးအစားမရှိသေးပါ။</string>
+    <string name="supplier_add">ကုန်သွင်းသူအသစ်</string>
+    <string name="supplier_name">ကုန်သွင်းသူအမည်</string>
+    <string name="supplier_payable">ပေးရန်ရှိအကြွေး</string>
+    <string name="supplier_pay">ကုန်သွင်းသူငွေပေး</string>
+    <string name="supplier_empty">ကုန်သွင်းသူမရှိသေးပါ။</string>
+    <string name="stock_movement_history">လက်ကျန်အဝင်အထွက်မှတ်တမ်း</string>
+    <string name="stock_reason">အကြောင်းရင်း / မှတ်ချက်</string>
+    <string name="stock_low_alerts">လက်ကျန်နည်းသတိပေးချက်များ</string>
+    <string name="stock_audit_title">လက်ကျန်စာရင်းစစ်ဆေးခြင်း</string>
+    <string name="stock_audit_commit">စာရင်းစစ်ပြင်ဆင်ချက်သိမ်းမည်</string>
+    <string name="stock_audit_counted">ရေတွက်တွေ့ရှိအရေအတွက်</string>
+    <string name="stock_no_movements">လက်ကျန်လှုပ်ရှားမှုမှတ်တမ်းမရှိသေးပါ။</string>
+    <string name="stock_unit_cost">တစ်ခုဝယ်ဈေး (MMK)</string>
+    <string name="stock_paid_now">ယခုပေးငွေ (MMK)</string>
+    <string name="stock_payment_account">ငွေထုတ်မည့်အကောင့်</string>
+    <string name="stock_extra_units">အပိုယူနစ်များ</string>
+    <string name="stock_unit_factor">တစ်ထုပ်ပါအခြေခံအရေအတွက်</string>
+
+    <!-- Finance & Reports -->
+    <string name="report_daily">နေ့စဉ်</string>
+    <string name="report_monthly">လစဉ်</string>
+    <string name="report_yearly">နှစ်စဉ်</string>
+    <string name="report_total_sales">စုစုပေါင်းအရောင်း</string>
+    <string name="report_refunds">ပြန်အမ်းငွေ</string>
+    <string name="report_net_sales">အသားတင်အရောင်း</string>
+    <string name="report_cogs">ရောင်းကုန်အရင်း (COGS)</string>
+    <string name="report_gross_profit">အကြမ်းအမြတ်</string>
+    <string name="report_op_expenses">လုပ်ငန်းလည်ပတ်စရိတ်</string>
+    <string name="report_net_profit">အသားတင်အမြတ်</string>
+    <string name="report_receivables">ဖောက်သည်ရရန်ရှိ</string>
+    <string name="report_payables">ကုန်သွင်းသူပေးရန်ရှိ</string>
+    <string name="report_cash_flow">ငွေသားစီးဆင်းမှု</string>
+    <string name="report_cash_in">ငွေအဝင်</string>
+    <string name="report_cash_out">ငွေအထွက်</string>
+    <string name="report_supplier_payments">ကုန်သွင်းသူငွေပေး (စရိတ်တွင်မပါ)</string>
+    <string name="report_net_cash_flow">အသားတင်ငွေစီးဆင်းမှု</string>
+    <string name="report_sales_count">အရောင်းအရေအတွက်</string>
+    <string name="report_refund_count">ပြန်အမ်းအရေအတွက်</string>
+    <string name="account_add">ဘဏ်/အကောင့်အသစ်</string>
+    <string name="account_name">အကောင့်အမည်</string>
+    <string name="account_number">အကောင့်နံပါတ်</string>
+    <string name="account_opening">စတင်လက်ကျန်ငွေ</string>
+    <string name="account_total_balance">စုစုပေါင်းလက်ကျန်ငွေ</string>
+    <string name="account_from">လွှဲထုတ်မည့်အကောင့်</string>
+    <string name="account_to">လက်ခံမည့်အကောင့်</string>
+    <string name="account_amount">ပမာဏ (MMK)</string>
+    <string name="account_income">အခြားဝင်ငွေထည့်</string>
+    <string name="account_statement_balance">စာရင်းတိုက်ဆိုင်လက်ကျန်</string>
+    <string name="account_transactions">ငွေစာရင်းမှတ်တမ်း</string>
+    <string name="expense_add">လည်ပတ်စရိတ်ထည့်</string>
+    <string name="expense_title">စရိတ်ခေါင်းစဉ်</string>
+    <string name="expense_category">စရိတ်အမျိုးအစား</string>
+    <string name="expense_note_isolation">ကုန်ဝယ်ငွေပေးချေမှုများကို COGS တွင်တွက်ပြီးဖြစ်၍ လည်ပတ်စရိတ်တွင် ထပ်မတွက်ပါ။</string>
+    <string name="expense_empty">လုပ်ငန်းလည်ပတ်စရိတ်မရှိသေးပါ။</string>
+    <string name="closing_x_report">X အစီရင်ခံစာ (ကြားဖြတ်)</string>
+    <string name="closing_z_report">Z အစီရင်ခံစာ (နေ့ချုပ်ပိတ်)</string>
+    <string name="closing_expected_cash">ရှိသင့်သောငွေသား</string>
+    <string name="closing_counted_cash">ရေတွက်တွေ့ရှိငွေသား</string>
+    <string name="closing_variance">ကွာဟချက်</string>
+    <string name="closing_history">ယခင် Z စာရင်းပိတ်များ</string>
+    <string name="closing_empty">Z အစီရင်ခံစာ မပိတ်ရသေးပါ။</string>
+    <string name="closing_success">Z အစီရင်ခံစာ ပိတ်သိမ်းပြီးပါပြီ</string>
+
+    <!-- Tools -->
+    <string name="tools_backup_title">အရန်သိမ်းခြင်းနှင့် ပြန်ယူခြင်း</string>
+    <string name="tools_backup_desc">စာရင်းအားလုံး၊ SHA-256 စစ်ဆေးချက်နှင့် ပစ္စည်း/အမျိုးအစားပုံများပါသော Backup V2 (.zip) ထုတ်ယူနိုင်ပြီး V1 JSON နှင့် V2 နှစ်မျိုးလုံးပြန်ယူနိုင်ပါသည်။</string>
+    <string name="tools_export_backup">Backup V2 ထုတ်ယူ</string>
+    <string name="tools_restore_backup">V1 / V2 ပြန်ယူမည်</string>
+    <string name="tools_csv_title">CSV သွင်း/ထုတ်</string>
+    <string name="tools_csv_desc">Excel မြန်မာစာမှန်စေမည့် UTF-8 BOM CSV နှင့် ကုဒ်/ဘားကုဒ်ထပ်မံတားဆီးမှုပါဝင်ပါသည်။</string>
+    <string name="tools_export_csv">ပစ္စည်း CSV ထုတ်ယူ</string>
+    <string name="tools_import_csv">ပစ္စည်း CSV သွင်းယူ</string>
+    <string name="tools_printer_title">Bluetooth အပူသုံးပရင်တာ</string>
+    <string name="tools_printer_desc">58mm နှင့် 80mm ပရင်တာများတွင် မြန်မာစာပြတ်သားစေရန် ESC/POS Bitmap စနစ်ဖြင့် ပရင့်ထုတ်ပါသည်။</string>
+    <string name="tools_printer_none">ပရင်တာမရွေးရသေးပါ</string>
+    <string name="tools_printer_select">ချိတ်ဆက်ထားသောပရင်တာရွေးရန်</string>
+    <string name="tools_printer_width">စက္ကူအကျယ်</string>
+    <string name="tools_printer_auto">ရောင်းပြီးတိုင်း အလိုအလျောက်ပရင့်ထုတ်</string>
+    <string name="tools_printer_permission_needed">ပရင်တာရှာဖွေချိတ်ဆက်ရန် Bluetooth ခွင့်ပြုချက်လိုအပ်ပါသည်။</string>
+    <string name="tools_integrity_title">ဒေတာတိကျမှုစစ်ဆေးခြင်း</string>
+    <string name="tools_integrity_desc">ငွေစာရင်းလက်ကျန်၊ ငွေလွှဲညီမျှခြင်း၊ လက်ကျန်လှုပ်ရှားမှုနှင့် ဘောက်ချာတွက်ချက်မှုများကို စစ်ဆေးပါသည်။</string>
+    <string name="tools_integrity_passed">စစ်ဆေးမှုအားလုံး မှန်ကန်ပါသည်</string>
+    <string name="tools_integrity_failed">ဒေတာကွာဟချက်တွေ့ရှိပါသည်</string>
+    <string name="tools_last_backup">နောက်ဆုံးအရန်သိမ်းချိန်</string>
+    <string name="tools_never">မသိမ်းရသေးပါ</string>
+
+    <!-- Settings -->
+    <string name="settings_business">လုပ်ငန်းအချက်အလက်</string>
+    <string name="settings_business_name">လုပ်ငန်းအမည်</string>
+    <string name="settings_business_desc">လုပ်ငန်းဖော်ပြချက်</string>
+    <string name="settings_receipt_footer">ဘောက်ချာအောက်ခြေစာသား</string>
+    <string name="settings_language">ဘာသာစကား</string>
+    <string name="settings_lang_my">မြန်မာ (Burmese)</string>
+    <string name="settings_lang_en">English</string>
+    <string name="settings_appearance">ပုံစံနှင့် အရောင်</string>
+    <string name="settings_theme_system">စနစ်အတိုင်း</string>
+    <string name="settings_theme_light">အလင်း (အဖြူနှင့် ရွှေ)</string>
+    <string name="settings_theme_dark">အမှောင် (အနက်နှင့် ရွှေ)</string>
+    <string name="settings_accent_color">အဓိကအရောင်</string>
+    <string name="accent_gold">ရွှေရောင်</string>
+    <string name="accent_sapphire">နီလာပြာ</string>
+    <string name="accent_emerald">မြစိမ်း</string>
+    <string name="accent_copper">ကြေးနီ</string>
+    <string name="accent_graphite">ခဲနက်</string>
+    <string name="settings_sound">အသံအသိပေးချက်</string>
+    <string name="settings_sound_desc">ငွေရှင်းပြီးချိန်နှင့် သတိပေးချက်များတွင် အသံဖွင့်ရန်။</string>
+    <string name="settings_tax">အခွန်ဆက်တင်</string>
+    <string name="settings_tax_enabled">အခွန်ဖွင့်မည်</string>
+    <string name="settings_tax_rate_percent">အခွန်နှုန်း (%)</string>
+    <string name="settings_tax_inclusive">ဈေးနှုန်းထဲအခွန်ပါပြီး</string>
+    <string name="settings_saved">ဆက်တင်သိမ်းပြီးပါပြီ</string>
+    <string name="settings_offline_badge">100% အော့ဖ်လိုင်း • Room ဒေတာဘေ့စ် • MMK ကိန်းပြည့်တွက်ချက်မှု</string>
+
+    <!-- Errors -->
+    <string name="error_generic">လုပ်ဆောင်ချက်မအောင်မြင်ပါ</string>
+    <string name="error_required_fields">လိုအပ်သောအချက်အလက်များကို ဖြည့်ပါ။</string>
+    <string name="error_duplicate">ကုဒ် သို့မဟုတ် ဘားကုဒ် ထပ်နေပါသည်။</string>
+    <string name="error_insufficient_stock">လက်ကျန်အရေအတွက် မလုံလောက်ပါ။</string>
+    <string name="error_credit_customer">အကြွေးအရောင်းအတွက် ဖောက်သည်ရွေးချယ်ပါ။</string>
+    <string name="error_payment_mismatch">ပေးချေငွေသည် ကျသင့်ငွေထက်ကျော်နေပါသည်။</string>
+</resources>

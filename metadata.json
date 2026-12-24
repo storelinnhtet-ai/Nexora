@@ -1,0 +1,6 @@
+{
+  "name": "NEXORA",
+  "description": "Offline-first POS and business management for လင်းထက်စတိုး (retail & wholesale household goods)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

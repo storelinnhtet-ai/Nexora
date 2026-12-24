@@ -1,0 +1,254 @@
+<resources>
+    <string name="app_name">NEXORA</string>
+    <string name="business_default_name">လင်းထက်စတိုး</string>
+    <string name="business_default_desc">Household plastic &amp; kitchenware retail and wholesale trading.</string>
+
+    <!-- Navigation Groups (5 strict groups) -->
+    <string name="nav_sales">Sales</string>
+    <string name="nav_products">Inventory</string>
+    <string name="nav_finance">Finance</string>
+    <string name="nav_tools">Tools</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Sub-tabs -->
+    <string name="tab_pos">POS</string>
+    <string name="tab_customers">Customers</string>
+    <string name="tab_history">Sales History</string>
+    <string name="tab_catalog">Products</string>
+    <string name="tab_categories">Categories</string>
+    <string name="tab_suppliers">Suppliers</string>
+    <string name="tab_stock">Stock &amp; Audit</string>
+    <string name="tab_reports">Reports</string>
+    <string name="tab_accounts">Accounts</string>
+    <string name="tab_expenses">Expenses</string>
+    <string name="tab_closing">X / Z Close</string>
+
+    <!-- Common Actions -->
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_archive">Archive</string>
+    <string name="action_restore">Restore</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_add">Add</string>
+    <string name="action_close">Close</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_search">Search</string>
+    <string name="action_apply">Apply</string>
+    <string name="action_done">Done</string>
+    <string name="action_pick_photo">Pick Photo</string>
+    <string name="action_print">Print</string>
+    <string name="action_share">Share</string>
+    <string name="action_save_gallery">Save Image</string>
+    <string name="action_refund">Refund</string>
+    <string name="action_pay">Pay</string>
+    <string name="action_transfer">Transfer</string>
+    <string name="action_reconcile">Reconcile</string>
+    <string name="action_stock_in">Stock In</string>
+    <string name="action_stock_out">Stock Out</string>
+    <string name="action_audit">Audit</string>
+    <string name="action_export">Export</string>
+    <string name="action_import">Import</string>
+    <string name="action_run_check">Run Check</string>
+    <string name="action_test_print">Test Print</string>
+    <string name="action_get_started">Start Using NEXORA</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">Welcome to NEXORA</string>
+    <string name="onboarding_subtitle">Offline-first POS &amp; business management for your retail and wholesale store.</string>
+    <string name="onboarding_opening_balances">Optional Opening Balances (MMK)</string>
+
+    <!-- POS & Checkout -->
+    <string name="pos_search_hint">Search name, code or barcode…</string>
+    <string name="pos_retail">Retail</string>
+    <string name="pos_wholesale">Wholesale</string>
+    <string name="pos_cart">Cart</string>
+    <string name="pos_empty_cart">Cart is empty. Tap products to add.</string>
+    <string name="pos_walk_in">Walk-in Customer</string>
+    <string name="pos_select_customer">Select Customer</string>
+    <string name="pos_subtotal">Subtotal</string>
+    <string name="pos_discount">Discount</string>
+    <string name="pos_order_discount">Order Discount (MMK)</string>
+    <string name="pos_tax">Tax</string>
+    <string name="pos_total">Total</string>
+    <string name="pos_paid">Paid</string>
+    <string name="pos_credit_due">Credit Due</string>
+    <string name="pos_checkout">Checkout</string>
+    <string name="pos_split_payment">Payment Allocation</string>
+    <string name="pos_complete_sale">Complete Sale</string>
+    <string name="pos_sale_completed">Sale completed</string>
+    <string name="pos_no_products">No active products yet. Add products in Inventory.</string>
+    <string name="pos_all_categories">All</string>
+    <string name="pos_unit">Unit</string>
+    <string name="pos_qty">Qty</string>
+    <string name="pos_low_stock_badge">Low Stock</string>
+    <string name="pos_out_of_stock">Out of Stock</string>
+    <string name="pos_receipt_title">Receipt Details</string>
+    <string name="pos_receipt_no">Receipt No</string>
+    <string name="pos_saved_to_gallery">Receipt saved to Pictures/NEXORA</string>
+    <string name="pos_note">Note</string>
+    <string name="pos_status_completed">Completed</string>
+    <string name="pos_status_partial_refund">Partial Refund</string>
+    <string name="pos_status_refunded">Refunded</string>
+    <string name="pos_refund_restock">Restock returned items to inventory</string>
+    <string name="pos_refund_reason">Refund reason</string>
+    <string name="pos_refund_account">Refund from account</string>
+    <string name="pos_no_sales">No sales recorded yet.</string>
+
+    <!-- Customers -->
+    <string name="customer_add">Add Customer</string>
+    <string name="customer_edit">Edit Customer</string>
+    <string name="customer_name">Customer Name</string>
+    <string name="customer_phone">Phone</string>
+    <string name="customer_address">Address</string>
+    <string name="customer_credit_limit">Credit Limit (0 = no cap)</string>
+    <string name="customer_receivable">Receivable Balance</string>
+    <string name="customer_collect_payment">Collect Credit Payment</string>
+    <string name="customer_empty">No customers added yet.</string>
+
+    <!-- Products & Inventory -->
+    <string name="product_add">Add Product</string>
+    <string name="product_edit">Edit Product</string>
+    <string name="product_name">Product Name</string>
+    <string name="product_code">Product Code (SKU)</string>
+    <string name="product_barcode">Barcode (optional)</string>
+    <string name="product_category">Category</string>
+    <string name="product_supplier">Supplier (optional)</string>
+    <string name="product_base_unit">Base Unit (e.g. pcs)</string>
+    <string name="product_buy_price">Purchase Price (MMK)</string>
+    <string name="product_retail_price">Retail Price (MMK)</string>
+    <string name="product_wholesale_price">Wholesale Price (MMK)</string>
+    <string name="product_opening_stock">Opening Stock</string>
+    <string name="product_current_stock">Stock</string>
+    <string name="product_low_threshold">Low-Stock Alert At</string>
+    <string name="product_show_archived">Show Archived</string>
+    <string name="product_empty">No products yet. Tap + to create your first item.</string>
+    <string name="product_archived_badge">Archived</string>
+    <string name="product_deleted_badge">Deleted</string>
+    <string name="product_no_category_hint">Create a category first before adding products.</string>
+    <string name="category_add">Add Category</string>
+    <string name="category_name">Category Name</string>
+    <string name="category_desc">Description</string>
+    <string name="category_empty">No categories yet.</string>
+    <string name="supplier_add">Add Supplier</string>
+    <string name="supplier_name">Supplier Name</string>
+    <string name="supplier_payable">Payable Balance</string>
+    <string name="supplier_pay">Pay Supplier</string>
+    <string name="supplier_empty">No suppliers yet.</string>
+    <string name="stock_movement_history">Stock History</string>
+    <string name="stock_reason">Reason / Reference</string>
+    <string name="stock_low_alerts">Low-Stock Alerts</string>
+    <string name="stock_audit_title">Inventory Audit</string>
+    <string name="stock_audit_commit">Apply Audit Adjustments</string>
+    <string name="stock_audit_counted">Counted Qty</string>
+    <string name="stock_no_movements">No stock movements yet.</string>
+    <string name="stock_unit_cost">Unit Cost (MMK)</string>
+    <string name="stock_paid_now">Paid Now (MMK)</string>
+    <string name="stock_payment_account">Payment Account</string>
+    <string name="stock_extra_units">Extra Units</string>
+    <string name="stock_unit_factor">Base Units per Pack</string>
+
+    <!-- Finance & Reports -->
+    <string name="report_daily">Daily</string>
+    <string name="report_monthly">Monthly</string>
+    <string name="report_yearly">Yearly</string>
+    <string name="report_total_sales">Total Sales</string>
+    <string name="report_refunds">Refunds</string>
+    <string name="report_net_sales">Net Sales</string>
+    <string name="report_cogs">COGS</string>
+    <string name="report_gross_profit">Gross Profit</string>
+    <string name="report_op_expenses">Operating Expenses</string>
+    <string name="report_net_profit">Net Profit</string>
+    <string name="report_receivables">Customer Receivables</string>
+    <string name="report_payables">Supplier Payables</string>
+    <string name="report_cash_flow">Cash Flow</string>
+    <string name="report_cash_in">Cash Inflow</string>
+    <string name="report_cash_out">Cash Outflow</string>
+    <string name="report_supplier_payments">Supplier Payments (excl. OpEx)</string>
+    <string name="report_net_cash_flow">Net Cash Flow</string>
+    <string name="report_sales_count">Sales Count</string>
+    <string name="report_refund_count">Refund Count</string>
+    <string name="account_add">Add Account</string>
+    <string name="account_name">Account Name</string>
+    <string name="account_number">Account Number</string>
+    <string name="account_opening">Opening Balance</string>
+    <string name="account_total_balance">Total Balance</string>
+    <string name="account_from">From Account</string>
+    <string name="account_to">To Account</string>
+    <string name="account_amount">Amount (MMK)</string>
+    <string name="account_income">Record Income</string>
+    <string name="account_statement_balance">Statement / Actual Balance</string>
+    <string name="account_transactions">Transaction History</string>
+    <string name="expense_add">Add Operating Expense</string>
+    <string name="expense_title">Expense Title</string>
+    <string name="expense_category">Expense Category</string>
+    <string name="expense_note_isolation">Inventory/supplier purchases are tracked separately and never double-counted as operating expenses.</string>
+    <string name="expense_empty">No operating expenses recorded yet.</string>
+    <string name="closing_x_report">X Report (Live Shift)</string>
+    <string name="closing_z_report">Z Report (Close Shift)</string>
+    <string name="closing_expected_cash">Expected Cash</string>
+    <string name="closing_counted_cash">Counted Cash</string>
+    <string name="closing_variance">Variance</string>
+    <string name="closing_history">Previous Z Closings</string>
+    <string name="closing_empty">No Z Reports closed yet.</string>
+    <string name="closing_success">Z Report closed and locked</string>
+
+    <!-- Tools -->
+    <string name="tools_backup_title">Backup &amp; Restore</string>
+    <string name="tools_backup_desc">Export Backup V2 (.zip) with all records, SHA-256 checksum, and product/category images. Restore supports V2 and legacy V1 JSON.</string>
+    <string name="tools_export_backup">Export Backup V2</string>
+    <string name="tools_restore_backup">Restore V1 / V2</string>
+    <string name="tools_csv_title">CSV Import / Export</string>
+    <string name="tools_csv_desc">UTF-8 BOM Excel-compatible product CSV with Burmese support and duplicate SKU/barcode prevention.</string>
+    <string name="tools_export_csv">Export Products CSV</string>
+    <string name="tools_import_csv">Import Products CSV</string>
+    <string name="tools_printer_title">Bluetooth Thermal Printer</string>
+    <string name="tools_printer_desc">Prints Burmese receipts via ESC/POS raster bitmap for crisp shaping on 58mm and 80mm printers.</string>
+    <string name="tools_printer_none">No printer selected</string>
+    <string name="tools_printer_select">Select Paired Printer</string>
+    <string name="tools_printer_width">Paper Width</string>
+    <string name="tools_printer_auto">Auto-print after sale</string>
+    <string name="tools_printer_permission_needed">Bluetooth permission required to list and connect printers.</string>
+    <string name="tools_integrity_title">Data Integrity Verification</string>
+    <string name="tools_integrity_desc">Checks account ledger parity, transfer conservation, stock movement sums, and sale subtotal equations.</string>
+    <string name="tools_integrity_passed">All integrity checks passed</string>
+    <string name="tools_integrity_failed">Integrity issues detected</string>
+    <string name="tools_last_backup">Last Backup</string>
+    <string name="tools_never">Never</string>
+
+    <!-- Settings -->
+    <string name="settings_business">Business Profile</string>
+    <string name="settings_business_name">Business Name</string>
+    <string name="settings_business_desc">Business Description</string>
+    <string name="settings_receipt_footer">Receipt Footer Message</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_lang_my">မြန်မာ (Burmese)</string>
+    <string name="settings_lang_en">English</string>
+    <string name="settings_appearance">Appearance &amp; Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light (White &amp; Gold)</string>
+    <string name="settings_theme_dark">Dark (Black &amp; Gold)</string>
+    <string name="settings_accent_color">Accent Color</string>
+    <string name="accent_gold">Gold</string>
+    <string name="accent_sapphire">Sapphire</string>
+    <string name="accent_emerald">Emerald</string>
+    <string name="accent_copper">Copper</string>
+    <string name="accent_graphite">Graphite</string>
+    <string name="settings_sound">Sound Notifications</string>
+    <string name="settings_sound_desc">Play confirmation tone on completed checkout and alerts.</string>
+    <string name="settings_tax">Tax Settings</string>
+    <string name="settings_tax_enabled">Enable Tax</string>
+    <string name="settings_tax_rate_percent">Tax Rate (%)</string>
+    <string name="settings_tax_inclusive">Tax Inclusive Pricing</string>
+    <string name="settings_saved">Settings saved</string>
+    <string name="settings_offline_badge">100% Offline • Local Room Database • MMK Integer Engine</string>
+
+    <!-- Errors -->
+    <string name="error_generic">Operation failed</string>
+    <string name="error_required_fields">Please fill all required fields.</string>
+    <string name="error_duplicate">Duplicate code or barcode detected.</string>
+    <string name="error_insufficient_stock">Insufficient stock available.</string>
+    <string name="error_credit_customer">Select a customer for credit sales.</string>
+    <string name="error_payment_mismatch">Payment amount exceeds invoice total.</string>
+</resources>
