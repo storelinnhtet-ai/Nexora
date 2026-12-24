@@ -428,6 +428,13 @@ class BackupV2Repository(
         if (dbSchemaVersion != NexoraDatabase.SCHEMA_VERSION) {
             throw BackupValidationSignal(BackupFailureReason.UNSUPPORTED_VERSION, "Unsupported dbSchemaVersion: $dbSchemaVersion")
         }
+        val schemaIdentityHash = manifestObj.optString("schemaIdentityHash", "")
+        if (!schemaIdentityHash.equals(BackupV2Manifest.EXPECTED_SCHEMA_IDENTITY_HASH, ignoreCase = true)) {
+            throw BackupValidationSignal(
+                BackupFailureReason.UNSUPPORTED_VERSION,
+                "Backup schema identity does not match this app build"
+            )
+        }
         val currency = manifestObj.optString("currencyCode", "")
         val scale = manifestObj.optInt("minorUnitScale", -1)
         if (currency != DEFAULT_CURRENCY_CODE || scale != DEFAULT_MINOR_SCALE) {
