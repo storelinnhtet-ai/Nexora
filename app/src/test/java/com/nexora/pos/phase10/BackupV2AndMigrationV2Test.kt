@@ -181,6 +181,41 @@ class BackupV2AndMigrationV2Test {
     }
 
     @Test
+    fun `backup with a different schema identity is rejected before database mutation`() = runBlocking {
+        val catId = (inventoryRepo.saveCategory(null, "KeepOriginal") as NexoraResult.Success).value
+        val baos = ByteArrayOutputStream()
+        assertTrue(backupRepo.exportBackupV2ToStream(baos) is NexoraResult.Success)
+
+        val altered = ByteArrayOutputStream()
+        ZipInputStream(ByteArrayInputStream(baos.toByteArray())).use { zis ->
+            ZipOutputStream(altered).use { zos ->
+                var entry = zis.nextEntry
+                while (entry != null) {
+                    val bytes = zis.readBytes()
+                    zos.putNextEntry(ZipEntry(entry.name))
+                    if (entry.name == "manifest.json") {
+                        val manifest = JSONObject(String(bytes, Charsets.UTF_8))
+                        manifest.put("schemaIdentityHash", "00000000000000000000000000000000")
+                        zos.write(manifest.toString().toByteArray(Charsets.UTF_8))
+                    } else {
+                        zos.write(bytes)
+                    }
+                    zos.closeEntry()
+                    entry = zis.nextEntry
+                }
+            }
+        }
+
+        val result = backupRepo.restoreBackupFromBytes(altered.toByteArray())
+        assertTrue(result is NexoraResult.Failure)
+        assertEquals(
+            BackupFailureReason.UNSUPPORTED_VERSION,
+            ((result as NexoraResult.Failure).error as NexoraError.BackupValidationError).reason
+        )
+        assertEquals("KeepOriginal", db.categoryDao().getById(catId)!!.name)
+    }
+
+    @Test
     fun `tampered checksum and zip slip path traversal are rejected without mutating DB`() = runBlocking {
         val catId = (inventoryRepo.saveCategory(null, "Original") as NexoraResult.Success).value
         val baos = ByteArrayOutputStream()
